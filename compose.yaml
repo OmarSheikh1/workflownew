@@ -1,0 +1,26 @@
+services:
+  frontend:
+    image: frontend
+    build:
+      context: frontend
+      dockerfile: ./Dockerfile
+    ports:
+      - 3000:3000
+    volumes:
+      - /app/node_modules
+      - .:/app
+    environment:
+      - NODE_OPTIONS=--no-deprecation
+  # frontend_test:
+  #   image: frontend
+  #   build:
+  #     context: frontend
+  #     dockerfile: ./Dockerfile.dev
+  #   ports:
+  #     - 3001:3000
+  #   volumes:
+  #     - /app/node_modules
+  #     - .:/app
+  #   environment:
+  #     - NODE_OPTIONS=--no-deprecation
+  #   command: ["npm","run","test"]
